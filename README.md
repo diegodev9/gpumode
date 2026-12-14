@@ -52,7 +52,7 @@ card that exposes `power1_cap` in hwmon.
 
 ## Features
 
-- Quick mode buttons under the charts: **Bajo** (Low / idle, 25 W), **Auto**
+- Quick mode buttons under the charts: **Low / Bajo** (idle, 25 W), **Auto**
   (performance, board default 152 W) and **Max** (197 W), each with its own
   icon and highlighted while active.
 - Pie/ring charts for GPU and CPU temperature.
@@ -69,7 +69,7 @@ card that exposes `power1_cap` in hwmon.
 
 | Control | Mode | Power cap |
 |---------|------|-----------|
-| click **Bajo** | Low (idle) | 25 W |
+| click **Low / Bajo** | idle | 25 W |
 | click **Auto** | perf | 152 W |
 | click **Max** | max | 197 W |
 | right click → menu | eco, eco+, idle, perf, max | 90 / 38 / 25 / 152 / 197 W |
@@ -83,6 +83,12 @@ right-click menu. The persisted mode is re-applied at login.
 
 ![idle](screenshots/widget-idle.png)
 ![perf](screenshots/widget-perf.png)
+
+## Languages
+
+Source strings are English; Spanish translation ships in `po/es.po` and is
+compiled into `contents/locale/es/`. Add more languages by dropping a `.po`
+file into `po/` and rebuilding.
 
 ## Notes
 

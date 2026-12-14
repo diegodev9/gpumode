@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: gpumode 1.0.0\n"
-"PO-Revision-Date: 2026-12-09 00:00+0000\n"
+"Project-Id-Version: gpumode 1.4.0\n"
+"PO-Revision-Date: 2026-12-14 00:00+0000\n"
 "Last-Translator: diego\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
@@ -14,10 +14,43 @@ msgstr ""
 msgid "GPU Mode"
 msgstr "Modo GPU"
 
-msgid "Rendimiento (152 W)"
+msgid "Missing permission: right click → Grant permission"
+msgstr "Falta permiso: clic derecho → Conceder permiso"
+
+msgid "LOW"
+msgstr "BAJO"
+
+msgid "ECO"
+msgstr "ECO"
+
+msgid "ECO+"
+msgstr "ECO+"
+
+msgid "PERF"
+msgstr "PERF"
+
+msgid "MAX"
+msgstr "MAX"
+
+msgid "NO GPU"
+msgstr "SIN GPU"
+
+msgid "NO PERMISSION"
+msgstr "SIN PERMISO"
+
+msgid "Low"
+msgstr "Bajo"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "Performance (152 W)"
 msgstr "Rendimiento (152 W)"
 
-msgid "Máximo (197 W)"
+msgid "Max (197 W)"
 msgstr "Máximo (197 W)"
 
 msgid "Eco (90 W)"
@@ -26,17 +59,29 @@ msgstr "Eco (90 W)"
 msgid "Eco+ (38 W, 300-500 MHz)"
 msgstr "Eco+ (38 W, 300-500 MHz)"
 
-msgid "Low (bajo, 25 W, 300 MHz)"
-msgstr "Low (bajo, 25 W, 300 MHz)"
+msgid "Low (25 W, 300 MHz)"
+msgstr "Bajo (25 W, 300 MHz)"
 
-msgid "LOW"
-msgstr "LOW"
+msgid "Grant permission (root)…"
+msgstr "Conceder permiso (root)…"
 
-msgid "Instalar permiso udev (ver README)"
-msgstr "Instalar permiso udev (ver README)"
+msgid "Colors by temperature"
+msgstr "Colores por temperatura"
 
-msgid "SIN PERMISO"
-msgstr "SIN PERMISO"
+msgid "GPU cold (< 50 °C):"
+msgstr "GPU fría (< 50 °C):"
 
-msgid "SIN GPU"
-msgstr "SIN GPU"
+msgid "GPU warm (50–70 °C):"
+msgstr "GPU templada (50–70 °C):"
+
+msgid "GPU hot (≥ 70 °C):"
+msgstr "GPU caliente (≥ 70 °C):"
+
+msgid "CPU cold (< 50 °C):"
+msgstr "CPU fría (< 50 °C):"
+
+msgid "CPU warm (50–70 °C):"
+msgstr "CPU templada (50–70 °C):"
+
+msgid "CPU hot (≥ 70 °C):"
+msgstr "CPU caliente (≥ 70 °C):"

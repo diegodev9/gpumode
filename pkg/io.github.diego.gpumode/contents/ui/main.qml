@@ -15,7 +15,7 @@ PlasmoidItem {
                     + root.pwrText + " W · GPU " + root.gpuTempText + "° · CPU "
                     + root.cpuTempText + "°"
                     + (root.statusSeen && root.available && !root.canSwitch
-                       ? "\n" + i18n("Falta permiso: clic derecho → Conceder permiso") : "")
+                       ? "\n" + i18n("Missing permission: right click → Grant permission") : "")
 
     property string mode: "?"
     property string sclkText: "--"
@@ -42,7 +42,20 @@ PlasmoidItem {
     property bool restored: false
 
     function modeLabel() {
-        return root.mode === "idle" ? i18n("LOW") : root.mode.toUpperCase()
+        switch (root.mode) {
+        case "idle":
+            return i18n("LOW")
+        case "eco":
+            return i18n("ECO")
+        case "eco2":
+            return i18n("ECO+")
+        case "perf":
+            return i18n("PERF")
+        case "max":
+            return i18n("MAX")
+        default:
+            return root.mode.toUpperCase()
+        }
     }
 
     function modeIcon() {
@@ -261,9 +274,9 @@ PlasmoidItem {
 
             PlasmaComponents.Label {
                 text: !root.statusSeen ? i18n("…")
-                      : !root.available ? i18n("SIN GPU")
+                      : !root.available ? i18n("NO GPU")
                       : root.canSwitch ? root.modeLabel()
-                      : i18n("SIN PERMISO")
+                      : i18n("NO PERMISSION")
                 font.bold: true
                 font.pixelSize: Math.round(PlasmaCore.Theme.defaultFont.pixelSize * 1.15)
                 color: root.available && root.canSwitch ? PlasmaCore.Theme.textColor
@@ -328,7 +341,7 @@ PlasmoidItem {
             spacing: 6
 
             PlasmaComponents.Button {
-                text: i18n("Bajo")
+                text: i18n("Low")
                 icon.source: Qt.resolvedUrl("../images/tree-full.svg")
                 icon.width: 16
                 icon.height: 16
@@ -363,12 +376,12 @@ PlasmoidItem {
         id: modeMenu
 
         PlasmaComponents.MenuItem {
-            text: i18n("Rendimiento (152 W)")
+            text: i18n("Performance (152 W)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("perf")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Máximo (197 W)")
+            text: i18n("Max (197 W)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("max")
         }
@@ -384,12 +397,12 @@ PlasmoidItem {
             onTriggered: root.applyMode("eco2")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Low (bajo, 25 W, 300 MHz)")
+            text: i18n("Low (25 W, 300 MHz)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("idle")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Conceder permiso (root)…")
+            text: i18n("Grant permission (root)…")
             visible: root.statusSeen && root.available && !root.canSwitch
             onTriggered: root.grantAccess()
         }

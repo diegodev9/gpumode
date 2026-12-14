@@ -6,7 +6,7 @@
 - **Categoría:** Plasma 6 Applets (o System)
 - **Licencia:** GPL-3.0-or-later
 - **Versión:** 1.3.0
-- **Archivo:** `dist/gpumode-1.3.1.tar.gz`
+- **Archivo:** `dist/gpumode-1.4.0.tar.gz`
 - **Icono:** `icon.png` (256x256)
 - **Capturas:** `screenshots/widget-idle.png`, `screenshots/widget-perf.png`
 

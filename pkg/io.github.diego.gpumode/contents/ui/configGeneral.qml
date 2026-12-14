@@ -11,26 +11,26 @@ Kirigami.FormLayout {
 
     PlasmaComponents.Label {
         Kirigami.FormData.isSection: true
-        text: i18n("Colores por temperatura")
+        text: i18n("Colors by temperature")
     }
 
     KQC.ColorButton {
         id: gpuCool
-        Kirigami.FormData.label: i18n("GPU fría (< 50 °C):")
+        Kirigami.FormData.label: i18n("GPU cold (< 50 °C):")
         Component.onCompleted: color = Plasmoid.configuration.gpuCool
         onColorChanged: Plasmoid.configuration.gpuCool = color
     }
 
     KQC.ColorButton {
         id: gpuWarm
-        Kirigami.FormData.label: i18n("GPU templada (50–70 °C):")
+        Kirigami.FormData.label: i18n("GPU warm (50–70 °C):")
         Component.onCompleted: color = Plasmoid.configuration.gpuWarm
         onColorChanged: Plasmoid.configuration.gpuWarm = color
     }
 
     KQC.ColorButton {
         id: gpuHot
-        Kirigami.FormData.label: i18n("GPU caliente (≥ 70 °C):")
+        Kirigami.FormData.label: i18n("GPU hot (≥ 70 °C):")
         Component.onCompleted: color = Plasmoid.configuration.gpuHot
         onColorChanged: Plasmoid.configuration.gpuHot = color
     }
@@ -41,21 +41,21 @@ Kirigami.FormLayout {
 
     KQC.ColorButton {
         id: cpuCool
-        Kirigami.FormData.label: i18n("CPU fría (< 50 °C):")
+        Kirigami.FormData.label: i18n("CPU cold (< 50 °C):")
         Component.onCompleted: color = Plasmoid.configuration.cpuCool
         onColorChanged: Plasmoid.configuration.cpuCool = color
     }
 
     KQC.ColorButton {
         id: cpuWarm
-        Kirigami.FormData.label: i18n("CPU templada (50–70 °C):")
+        Kirigami.FormData.label: i18n("CPU warm (50–70 °C):")
         Component.onCompleted: color = Plasmoid.configuration.cpuWarm
         onColorChanged: Plasmoid.configuration.cpuWarm = color
     }
 
     KQC.ColorButton {
         id: cpuHot
-        Kirigami.FormData.label: i18n("CPU caliente (≥ 70 °C):")
+        Kirigami.FormData.label: i18n("CPU hot (≥ 70 °C):")
         Component.onCompleted: color = Plasmoid.configuration.cpuHot
         onColorChanged: Plasmoid.configuration.cpuHot = color
     }
