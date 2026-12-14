@@ -14,6 +14,8 @@ PlasmoidItem {
     toolTipSubText: root.mode.toUpperCase() + " · " + root.sclkText + " MHz · "
                     + root.pwrText + " W · GPU " + root.gpuTempText + "° · CPU "
                     + root.cpuTempText + "°"
+                    + (root.statusSeen && root.available && !root.canSwitch
+                       ? "\n" + i18n("Falta permiso: clic derecho → Conceder permiso") : "")
 
     property string mode: "?"
     property string sclkText: "--"
@@ -25,6 +27,8 @@ PlasmoidItem {
     property bool writable: false
     property string helper: ""
     property bool applying: false
+    property bool statusSeen: false
+    property bool grantPrompted: false
 
     readonly property bool canSwitch: root.writable || root.helper !== ""
     readonly property string scripts: String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "") + "../scripts/"
@@ -33,6 +37,7 @@ PlasmoidItem {
     // created, so every poll connects a fresh source with a unique name.
     property string statusCmd: ""
     property string applyCmd: ""
+    property string grantCmd: ""
     property int tick: 0
     property bool restored: false
 
@@ -79,7 +84,10 @@ PlasmoidItem {
         engine: "executable"
         connectedSources: []
         onNewData: function (sourceName, data) {
-            root.parse(data["stdout"] || "")
+            const out = data["stdout"] || ""
+            if (String(out).trim() !== "")
+                root.statusSeen = true
+            root.parse(out)
         }
     }
 
@@ -90,6 +98,16 @@ PlasmoidItem {
         onNewData: function (sourceName, data) {
             if (data["exit code"] !== 0)
                 console.warn("gpumode: apply failed:", data["stderr"])
+        }
+    }
+
+    P5Support.DataSource {
+        id: grantSource
+        engine: "executable"
+        connectedSources: []
+        onNewData: function (sourceName, data) {
+            if (data["exit code"] !== 0)
+                console.warn("gpumode: grant failed:", data["stderr"])
         }
     }
 
@@ -122,6 +140,11 @@ PlasmoidItem {
         }
         if (available && !restored)
             restoreSavedMode()
+        // First run without udev access or helper: ask for the permission once.
+        if (available && statusSeen && !canSwitch && !grantPrompted) {
+            grantPrompted = true
+            grantAccess()
+        }
     }
 
     // Re-apply the saved mode once after login. Direct sysfs writes do not
@@ -159,6 +182,13 @@ PlasmoidItem {
         applyCleanup.start()
     }
 
+    function grantAccess() {
+        root.tick++
+        root.grantCmd = "pkexec sh \"" + root.scripts + "gpumode-grant.sh\" #" + root.tick
+        grantSource.connectSource(root.grantCmd)
+        grantCleanup.start()
+    }
+
     Component.onCompleted: root.refresh()
 
     Timer {
@@ -167,6 +197,15 @@ PlasmoidItem {
         onTriggered: {
             applySource.disconnectSource(root.applyCmd)
             root.applying = false
+            root.refresh()
+        }
+    }
+
+    Timer {
+        id: grantCleanup
+        interval: 1500
+        onTriggered: {
+            grantSource.disconnectSource(root.grantCmd)
             root.refresh()
         }
     }
@@ -182,6 +221,20 @@ PlasmoidItem {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton
         onClicked: modeMenu.popup()
+    }
+
+    compactRepresentation: MouseArea {
+        implicitWidth: 24
+        implicitHeight: 24
+        onClicked: root.expanded = !root.expanded
+
+        Image {
+            anchors.fill: parent
+            source: Qt.resolvedUrl("../images/" + root.modeIcon() + ".svg")
+            sourceSize.width: 22
+            sourceSize.height: 22
+            smooth: true
+        }
     }
 
     ColumnLayout {
@@ -203,8 +256,10 @@ PlasmoidItem {
             }
 
             PlasmaComponents.Label {
-                text: root.available ? (root.canSwitch ? root.mode.toUpperCase()
-                                                      : i18n("SIN PERMISO")) : i18n("SIN GPU")
+                text: !root.statusSeen ? i18n("…")
+                      : !root.available ? i18n("SIN GPU")
+                      : root.canSwitch ? root.mode.toUpperCase()
+                      : i18n("SIN PERMISO")
                 font.bold: true
                 font.pixelSize: Math.round(PlasmaCore.Theme.defaultFont.pixelSize * 1.15)
                 color: root.available && root.canSwitch ? PlasmaCore.Theme.textColor
@@ -295,9 +350,9 @@ PlasmoidItem {
             onTriggered: root.applyMode("idle")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Instalar permiso udev (ver README)")
-            visible: !root.canSwitch
-            enabled: false
+            text: i18n("Conceder permiso (root)…")
+            visible: root.statusSeen && root.available && !root.canSwitch
+            onTriggered: root.grantAccess()
         }
     }
 

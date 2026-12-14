@@ -31,7 +31,12 @@ card that exposes `power1_cap` in hwmon.
    tarball with **Install Widget From Local File**.
 2. Grant write access, one of:
 
-   **Option A (recommended, no helper):**
+   **First run:** if the widget cannot write the power cap, it asks once for
+   the permission through polkit (pkexec). Accepting installs the udev rule and
+   adds you to the `video` group if needed. Retry later from the right-click
+   menu with **Conceder permiso (root)…**.
+
+   **Option A (manual, no helper):**
    ```sh
    sudo sh system/install-udev.sh
    ```
