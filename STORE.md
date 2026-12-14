@@ -5,18 +5,18 @@
 - **Título:** GPU Mode
 - **Categoría:** Plasma 6 Applets (o System)
 - **Licencia:** GPL-3.0-or-later
-- **Versión:** 1.2.0
-- **Archivo:** `dist/gpumode-1.2.0.tar.gz`
+- **Versión:** 1.3.0
+- **Archivo:** `dist/gpumode-1.3.0.tar.gz`
 - **Icono:** `icon.png` (256x256)
 - **Capturas:** `screenshots/widget-idle.png`, `screenshots/widget-perf.png`
 
 ## Descripción corta (ES)
 
-Cambia el perfil de consumo de la GPU AMD con gráficos de temperatura, tacómetro de frecuencia y colores configurables.
+Cambia el perfil de consumo de la GPU AMD con botones Bajo/Auto/Max, gráficos de temperatura, tacómetro y colores configurables.
 
 ## Descripción corta (EN)
 
-Switch AMD GPU power profiles with temperature rings, a clock speedometer and configurable colors.
+Switch AMD GPU power profiles with low/auto/max buttons, temperature rings, a clock speedometer and configurable colors.
 
 ## Descripción larga (ES)
 

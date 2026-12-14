@@ -318,6 +318,41 @@ PlasmoidItem {
                 caption: i18n("CPU")
             }
         }
+
+        RowLayout {
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 6
+
+            PlasmaComponents.Button {
+                text: i18n("Bajo")
+                icon.source: Qt.resolvedUrl("../images/mode-low.svg")
+                icon.width: 16
+                icon.height: 16
+                enabled: root.canSwitch
+                highlighted: root.mode === "idle"
+                onClicked: root.applyMode("idle")
+            }
+
+            PlasmaComponents.Button {
+                text: i18n("Auto")
+                icon.source: Qt.resolvedUrl("../images/mode-auto.svg")
+                icon.width: 16
+                icon.height: 16
+                enabled: root.canSwitch
+                highlighted: root.mode === "perf"
+                onClicked: root.applyMode("perf")
+            }
+
+            PlasmaComponents.Button {
+                text: i18n("Max")
+                icon.source: Qt.resolvedUrl("../images/flame-big.svg")
+                icon.width: 16
+                icon.height: 16
+                enabled: root.canSwitch
+                highlighted: root.mode === "max"
+                onClicked: root.applyMode("max")
+            }
+        }
     }
 
     PlasmaComponents.Menu {

@@ -52,6 +52,9 @@ card that exposes `power1_cap` in hwmon.
 
 ## Features
 
+- Quick mode buttons under the charts: **Bajo** (idle, 25 W), **Auto**
+  (performance, board default 152 W) and **Max** (197 W), each with its own
+  icon and highlighted while active.
 - Pie/ring charts for GPU and CPU temperature.
 - Per-mode icon: leafy tree (idle), sparse tree (eco+), bare tree (eco),
   small flame (performance), big flame (max).
@@ -59,6 +62,22 @@ card that exposes `power1_cap` in hwmon.
   right click the widget -> **Configure GPU Mode…**
 - Colors switch at 50 °C and 70 °C.
 - Speedometer needle scales with the highest DPM clock reported by the GPU.
+- In a panel the applet collapses to the current mode icon; clicking it opens
+  the full view.
+
+## Controls
+
+| Control | Mode | Power cap |
+|---------|------|-----------|
+| click **Bajo** | idle | 25 W |
+| click **Auto** | perf | 152 W |
+| click **Max** | max | 197 W |
+| right click → menu | eco, eco+, idle, perf, max | 90 / 38 / 25 / 152 / 197 W |
+| right click → Configure | ring colors | — |
+| right click → Conceder permiso | udev rule via pkexec | — |
+
+The three buttons only cover the common cases; the full list stays in the
+right-click menu. The persisted mode is re-applied at login.
 
 ## Screenshots
 
