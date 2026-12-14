@@ -1,6 +1,7 @@
 # GPU Mode — Plasma 6 applet
 
-Switch the power cap of an AMD GPU from the desktop. Shows the current mode
+Switch the power profile of an AMD GPU (dedicated or integrated) from the
+desktop. Shows the current mode
 with a per-mode icon, a speedometer for the core clock, the board power and two
 temperature rings for GPU and CPU.
 
@@ -14,13 +15,13 @@ idle/eco/eco+ → `low`, perf → `auto`, max → `high`. Tested on a Ryzen 7 68
 
 ## Modes
 
-| Mode | Power cap | Notes |
-|------|-----------|-------|
-| eco  | 90 W  | normal use |
-| eco2 | 38 W  | core clock stays around 300–500 MHz |
-| idle | 25 W  | core clock stays at 300 MHz |
-| perf | 152 W | board default |
-| max  | 197 W | VBIOS limit |
+| Mode | Dedicated GPU | Integrated GPU (APU) |
+|------|---------------|-------------------------|
+| eco  | 90 W  | DPM level `low` |
+| eco2 | 38 W, core clock 300–500 MHz | DPM level `low` |
+| idle | 25 W, core clock 300 MHz | DPM level `low` |
+| perf | 152 W, board default | DPM level `auto` |
+| max  | 197 W, VBIOS limit | DPM level `high` |
 
 ## Requirements
 
@@ -114,6 +115,27 @@ file into `po/` and rebuilding.
   Plasma starts.
 - Power readings come from `power1_input`, which on some boards is smoothed
   and does not track short spikes.
+
+## Changelog
+
+### 1.5.0
+
+- AMD integrated GPUs (APUs) are supported: without `power1_cap` the widget
+  drives `power_dpm_force_performance_level`.
+- The permission prompt and `pkexec` no longer trigger when the DPM level is
+  writable, because there is nothing to install in that case.
+- On an APU the title reads `AUTO` for the perf mode and the menu hides the
+  wattage labels.
+- Legacy `low`/`auto`/`high` values in `~/.config/gpumode/mode` are translated
+  to the canonical modes.
+- The dedicated-GPU path (`power1_cap`) is unchanged.
+
+### 1.4.0
+
+- The idle mode is titled LOW and uses the leafy tree icon.
+- English source strings with a Spanish translation shipped in the package.
+- Low/Auto/Max buttons under the charts, first-run permission prompt and a
+  compact panel representation.
 
 ## Uninstall
 

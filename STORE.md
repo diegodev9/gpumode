@@ -15,15 +15,15 @@ Copiar/pegar en **Edit product** de store.kde.org.
 
 ## Descripción corta (ES)
 
-Cambia el perfil de consumo de la GPU AMD con botones Bajo/Auto/Max, gráficos de temperatura y tacómetro de frecuencia.
+Cambia el perfil de consumo de la GPU AMD (dedicada o integrada) con botones Bajo/Auto/Max, gráficos de temperatura y tacómetro de frecuencia.
 
 ## Short description (EN)
 
-Switch AMD GPU power profiles with Low/Auto/Max buttons, temperature rings and a clock speedometer.
+Switch AMD GPU power profiles, dedicated or integrated, with Low/Auto/Max buttons, temperature rings and a clock speedometer.
 
 ## Descripción larga (ES)
 
-GPU Mode agrega un widget de Plasma 6 para controlar el límite de potencia de una GPU AMD (amdgpu) sin abrir una terminal.
+GPU Mode agrega un widget de Plasma 6 para controlar el perfil de consumo de una GPU AMD (amdgpu) dedicada o integrada, sin abrir una terminal.
 
 Funciones:
 - Tres botones rápidos bajo los gráficos: Bajo (25 W), Auto (152 W, valor por defecto de la placa) y Max (197 W), cada uno con su icono.
@@ -53,7 +53,7 @@ Licencia: GPL-3.0-or-later
 
 ## Long description (EN)
 
-GPU Mode adds a Plasma 6 widget to control the power limit of an AMD GPU (amdgpu) without opening a terminal.
+GPU Mode adds a Plasma 6 widget to control the power profile of a dedicated or integrated AMD GPU (amdgpu) without opening a terminal.
 
 Features:
 - Three quick buttons under the charts: Low (25 W), Auto (152 W, board default) and Max (197 W), each with its own icon.
