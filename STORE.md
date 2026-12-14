@@ -10,7 +10,7 @@ Copiar/pegar en **Edit product** de store.kde.org.
 - **Versión:** 1.4.0
 - **Archivo:** `dist/gpumode-1.4.0.tar.gz`
 - **Icono:** `icon.png` (256x256)
-- **Capturas:** `screenshots/widget-idle.png` (BAJO / LOW), `screenshots/widget-perf.png`
+- **Capturas:** `screenshots/widget-idle.png` (BAJO / LOW), `screenshots/widget-perf.png` (PERF), `screenshots/widget-max.png` (MÁX / MAX)
 - **Web:** https://github.com/diegodev9/gpumode
 
 ## Descripción corta (ES)
