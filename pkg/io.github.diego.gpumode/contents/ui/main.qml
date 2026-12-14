@@ -11,7 +11,7 @@ PlasmoidItem {
 
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground
     toolTipMainText: i18n("GPU Mode")
-    toolTipSubText: root.mode.toUpperCase() + " · " + root.sclkText + " MHz · "
+    toolTipSubText: root.modeLabel() + " · " + root.sclkText + " MHz · "
                     + root.pwrText + " W · GPU " + root.gpuTempText + "° · CPU "
                     + root.cpuTempText + "°"
                     + (root.statusSeen && root.available && !root.canSwitch
@@ -40,6 +40,10 @@ PlasmoidItem {
     property string grantCmd: ""
     property int tick: 0
     property bool restored: false
+
+    function modeLabel() {
+        return root.mode === "idle" ? i18n("LOW") : root.mode.toUpperCase()
+    }
 
     function modeIcon() {
         switch (root.mode) {
@@ -258,7 +262,7 @@ PlasmoidItem {
             PlasmaComponents.Label {
                 text: !root.statusSeen ? i18n("…")
                       : !root.available ? i18n("SIN GPU")
-                      : root.canSwitch ? root.mode.toUpperCase()
+                      : root.canSwitch ? root.modeLabel()
                       : i18n("SIN PERMISO")
                 font.bold: true
                 font.pixelSize: Math.round(PlasmaCore.Theme.defaultFont.pixelSize * 1.15)
@@ -325,7 +329,7 @@ PlasmoidItem {
 
             PlasmaComponents.Button {
                 text: i18n("Bajo")
-                icon.source: Qt.resolvedUrl("../images/mode-low.svg")
+                icon.source: Qt.resolvedUrl("../images/tree-full.svg")
                 icon.width: 16
                 icon.height: 16
                 enabled: root.canSwitch
@@ -380,7 +384,7 @@ PlasmoidItem {
             onTriggered: root.applyMode("eco2")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Idle (25 W, 300 MHz)")
+            text: i18n("Low (bajo, 25 W, 300 MHz)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("idle")
         }

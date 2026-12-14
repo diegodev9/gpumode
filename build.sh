@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 
-VERSION=1.3.0
+VERSION=1.3.1
 ID=io.github.diego.gpumode
 
 # Translations

@@ -26,8 +26,11 @@ msgstr "Eco (90 W)"
 msgid "Eco+ (38 W, 300-500 MHz)"
 msgstr "Eco+ (38 W, 300-500 MHz)"
 
-msgid "Idle (25 W, 300 MHz)"
-msgstr "Idle (25 W, 300 MHz)"
+msgid "Low (bajo, 25 W, 300 MHz)"
+msgstr "Low (bajo, 25 W, 300 MHz)"
+
+msgid "LOW"
+msgstr "LOW"
 
 msgid "Instalar permiso udev (ver README)"
 msgstr "Instalar permiso udev (ver README)"

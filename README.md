@@ -52,11 +52,11 @@ card that exposes `power1_cap` in hwmon.
 
 ## Features
 
-- Quick mode buttons under the charts: **Bajo** (idle, 25 W), **Auto**
+- Quick mode buttons under the charts: **Bajo** (Low / idle, 25 W), **Auto**
   (performance, board default 152 W) and **Max** (197 W), each with its own
   icon and highlighted while active.
 - Pie/ring charts for GPU and CPU temperature.
-- Per-mode icon: leafy tree (idle), sparse tree (eco+), bare tree (eco),
+- Per-mode icon: leafy tree (Low/idle), sparse tree (eco+), bare tree (eco),
   small flame (performance), big flame (max).
 - Configurable ring colors for cold, warm and hot temperatures, per sensor:
   right click the widget -> **Configure GPU Mode…**
@@ -69,7 +69,7 @@ card that exposes `power1_cap` in hwmon.
 
 | Control | Mode | Power cap |
 |---------|------|-----------|
-| click **Bajo** | idle | 25 W |
+| click **Bajo** | Low (idle) | 25 W |
 | click **Auto** | perf | 152 W |
 | click **Max** | max | 197 W |
 | right click → menu | eco, eco+, idle, perf, max | 90 / 38 / 25 / 152 / 197 W |
