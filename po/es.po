@@ -85,3 +85,12 @@ msgstr "CPU templada (50–70 °C):"
 
 msgid "CPU hot (≥ 70 °C):"
 msgstr "CPU caliente (≥ 70 °C):"
+
+msgid "AUTO"
+msgstr "AUTO"
+
+msgid "Max (high clocks)"
+msgstr "Máximo (relojes altos)"
+
+msgid "Low (power saving)"
+msgstr "Bajo (ahorro)"

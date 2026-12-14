@@ -26,6 +26,7 @@ PlasmoidItem {
     property bool available: true
     property bool writable: false
     property string helper: ""
+    property string control: ""
     property bool applying: false
     property bool statusSeen: false
     property bool grantPrompted: false
@@ -50,7 +51,7 @@ PlasmoidItem {
         case "eco2":
             return i18n("ECO+")
         case "perf":
-            return i18n("PERF")
+            return root.control === "level" ? i18n("AUTO") : i18n("PERF")
         case "max":
             return i18n("MAX")
         default:
@@ -154,6 +155,8 @@ PlasmoidItem {
                 writable = value === "1"
             else if (key === "helper")
                 helper = value
+            else if (key === "control")
+                control = value
         }
         if (available && !restored)
             restoreSavedMode()
@@ -376,28 +379,33 @@ PlasmoidItem {
         id: modeMenu
 
         PlasmaComponents.MenuItem {
-            text: i18n("Performance (152 W)")
+            text: root.control === "level" ? i18n("Auto")
+                                             : i18n("Performance (152 W)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("perf")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Max (197 W)")
+            text: root.control === "level" ? i18n("Max (high clocks)")
+                                             : i18n("Max (197 W)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("max")
         }
         PlasmaComponents.MenuSeparator {}
         PlasmaComponents.MenuItem {
             text: i18n("Eco (90 W)")
+            visible: root.control !== "level"
             enabled: root.canSwitch
             onTriggered: root.applyMode("eco")
         }
         PlasmaComponents.MenuItem {
             text: i18n("Eco+ (38 W, 300-500 MHz)")
+            visible: root.control !== "level"
             enabled: root.canSwitch
             onTriggered: root.applyMode("eco2")
         }
         PlasmaComponents.MenuItem {
-            text: i18n("Low (25 W, 300 MHz)")
+            text: root.control === "level" ? i18n("Low (power saving)")
+                                             : i18n("Low (25 W, 300 MHz)")
             enabled: root.canSwitch
             onTriggered: root.applyMode("idle")
         }

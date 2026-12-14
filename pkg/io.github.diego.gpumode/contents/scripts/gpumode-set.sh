@@ -37,6 +37,27 @@ if [ -n "${HM:-}" ] && [ -w "$HM/power1_cap" ]; then
     exit 0
 fi
 
+# Integrated GPUs have no power cap: map the modes onto the DPM level.
+if [ -n "${HM:-}" ]; then
+    DEV=$HM/device
+    [ -d "$DEV" ] || DEV=$(dirname "$HM")
+    LEVEL=$DEV/power_dpm_force_performance_level
+    if [ -w "$LEVEL" ]; then
+        case "$MODE" in
+            idle|eco|eco2) LV=low ;;
+            perf)          LV=auto ;;
+            max)           LV=high ;;
+            *) echo "gpumode: invalid mode '$MODE'" >&2; exit 1 ;;
+        esac
+        printf '%s\n' "$LV" > "$LEVEL"
+        cfg="${XDG_CONFIG_HOME:-$HOME/.config}/gpumode"
+        mkdir -p "$cfg"
+        printf '%s\n' "$MODE" > "$cfg/mode"
+        echo "gpumode: $MODE level=$LV (dpm)"
+        exit 0
+    fi
+fi
+
 if command -v gpu-mode-set >/dev/null 2>&1; then
     exec pkexec gpu-mode-set "$MODE"
 fi

@@ -30,6 +30,7 @@ udevadm trigger --subsystem-match=pci
 # Apply now, not only at next boot.
 for h in /sys/class/hwmon/hwmon*; do
     [ "$(cat "$h/name" 2>/dev/null)" = "amdgpu" ] || continue
+    [ -e "$h/power1_cap" ] || continue
     chgrp video "$h/power1_cap"
     chmod 0660 "$h/power1_cap"
 done

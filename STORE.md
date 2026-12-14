@@ -1,4 +1,4 @@
-# Ficha para store.kde.org — v1.4.0
+# Ficha para store.kde.org — v1.5.0
 
 Copiar/pegar en **Edit product** de store.kde.org.
 
@@ -7,8 +7,8 @@ Copiar/pegar en **Edit product** de store.kde.org.
 - **Título:** GPU Mode
 - **Categoría:** Plasma 6 Applets (Add-ons → Plasma Addons → Plasma 6 Applets)
 - **Licencia:** GPL-3.0-or-later
-- **Versión:** 1.4.0
-- **Archivo:** `dist/gpumode-1.4.0.tar.gz`
+- **Versión:** 1.5.0
+- **Archivo:** `dist/gpumode-1.5.0.tar.gz`
 - **Icono:** `icon.png` (256x256)
 - **Capturas:** `screenshots/widget-idle.png` (BAJO / LOW), `screenshots/widget-perf.png` (PERF), `screenshots/widget-max.png` (MÁX / MAX)
 - **Web:** https://github.com/diegodev9/gpumode
@@ -34,6 +34,8 @@ Funciones:
 - El modo elegido se guarda y se vuelve a aplicar al iniciar sesión.
 - En el panel se muestra solo el icono del modo; al hacer clic abre la vista completa.
 
+También soporta GPU integradas AMD (APU), que no tienen límite de potencia por software: ahí los mismos modos controlan el nivel DPM (`low`, `auto`, `high`). En ese caso el widget no pide permiso ni pide contraseña cuando el nivel ya es escribible, y el menú oculta los vatios.
+
 En el primer inicio, si el widget no puede escribir el límite de potencia, pide el permiso una vez por polkit e instala una regla udev; también se puede repetir desde el menú (clic derecho → Conceder permiso).
 
 Requisitos:
@@ -42,7 +44,7 @@ Requisitos:
 
 Sin permiso el widget muestra SIN PERMISO y desactiva los botones en vez de fallar en silencio.
 
-Probado en una Radeon RX 580 (Polaris 10) con Debian 13. Funciona en otras GPU amdgpu que expongan power1_cap en hwmon.
+Probado en una Radeon RX 580 (Polaris 10) y en una APU Ryzen 7 680M (Rembrandt) con Debian 13. Funciona en otras GPU amdgpu que expongan power1_cap o power_dpm_force_performance_level.
 
 Textos disponibles en inglés y español (según el idioma del sistema).
 
@@ -62,6 +64,8 @@ Features:
 - The selected mode is saved and re-applied at login.
 - In a panel the applet collapses to the mode icon; clicking it opens the full view.
 
+AMD integrated GPUs (APUs) are supported too. They have no software power cap, so the same modes drive the DPM performance level (`low`, `auto`, `high`). The widget does not ask for permission or spawn pkexec when that level is already writable, and the menu hides the wattage labels.
+
 On first run, if the widget cannot write the power cap, it asks once for the permission through polkit and installs a udev rule. It can be retried from the right-click menu (Grant permission).
 
 Requirements:
@@ -70,12 +74,19 @@ Requirements:
 
 Without permission the widget shows NO PERMISSION and disables the buttons instead of failing silently.
 
-Tested on a Radeon RX 580 (Polaris 10) with Debian 13. Works on other amdgpu cards that expose power1_cap in hwmon.
+Tested on a Radeon RX 580 (Polaris 10) and on a Ryzen 7 680M APU (Rembrandt) with Debian 13. Works on other amdgpu cards that expose power1_cap or power_dpm_force_performance_level.
 
 Strings are available in English and Spanish (system language).
 
 Source: https://github.com/diegodev9/gpumode
 License: GPL-3.0-or-later
+
+## Changelog 1.5.0 (EN)
+
+- Support for AMD integrated GPUs: without power1_cap the modes drive the DPM performance level (low/auto/high).
+- The permission prompt and pkexec are no longer triggered when the DPM level is writable.
+- Integrated GPUs show AUTO in the title and hide wattage labels in the menu.
+- Dedicated GPU path (power1_cap) is unchanged.
 
 ## Changelog 1.4.0 (EN)
 
@@ -84,6 +95,13 @@ License: GPL-3.0-or-later
 - Low/Auto/Max quick buttons under the charts.
 - First-run permission prompt (udev rule through polkit); retry from the menu.
 - Compact representation for panels and clearer states when data or permissions are missing.
+
+## Changelog 1.5.0 (ES)
+
+- Soporte para GPU integradas AMD: sin power1_cap, los modos controlan el nivel DPM (low/auto/high).
+- Ya no aparece el aviso de permiso ni se lanza pkexec cuando el nivel DPM es escribible.
+- En iGPU el título muestra AUTO y el menú oculta los vatios.
+- El camino de GPU dedicada (power1_cap) no cambia.
 
 ## Changelog 1.4.0 (ES)
 
@@ -96,4 +114,4 @@ License: GPL-3.0-or-later
 ## Etiquetas sugeridas
 
 plasma6, applet, amd, amdgpu, gpu, power, temperature, overclock,
-eco, radeon, polaris, widget
+eco, radeon, polaris, apu, igpu, ryzen, widget
